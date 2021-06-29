@@ -15,6 +15,7 @@ A digital photo frame for my mother.
 * Web-based backend administration (comes with PictureFrame?)
 * Photos are uploded by people sharing read-only GDrive/OneDrive/Dripbox links with photo folders, which then are synced regularly to the SD-card.
   * How to handle deletions?
+* Running Samba is a good idea to manage the actual photos.
 
 # Current hardware
 * Raspberry Pi 3A+
