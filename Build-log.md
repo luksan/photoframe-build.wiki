@@ -67,3 +67,20 @@ WantedBy=default.target
 * chmod 644 ~/.config/systemd/user/picframe.service
 * systemctl --user daemon-reload
 * systemctl --user enable picframe.service
+
+## Issues 
+* Picframe doesn't require pyheif, so it can't display heic images by default.
+
+#### Installing pyheif
+The Pi 3A+ starts to swap with make -j4, even -j2 fails when linking.
+```
+sudo apt-get install libffi-dev  # required for building pyheif
+
+wget https://github.com/strukturag/libheif/releases/download/v1.12.0/libheif-1.12.0.tar.gz
+tar xzf ; cd ; 
+./configure --disable-static --disable-go --disable-examples --disable-tests --disable-visibility --disable-rav1e --disable-x265 --disable-aom --disable-gdk-pixbuf
+make 
+sudo make install
+
+pipx inject picframe pyheif
+```
