@@ -15,8 +15,8 @@
 * `sudo apt-get install neovim`
 * Updated the base system `sudo apt-get update + upgrade`. Reboot.
 * Install pipx, for installing picframe in a venv `sudp apt-get install pipx`
-* Install picframe `pipx install --system-site-packages picframe`. System packages are required since the wheel for numpy doesn't support the RPi.
 * Add BK as backup hotspot in wpa_supplicant
+* Disable cups. `sudo systemctl disable cups ; sudo systemctl disable cups-browsed`
 
 ### Wireguard
 https://git.zx2c4.com/wireguard-tools/about/src/man/wg-quick.8
@@ -39,6 +39,31 @@ PersistentKeepalive = 25
 
 * Add the new peer on the router and restart the interface.
 
+### Samba
+`sudo apt-get install samba`. Say no to WINS config.
+`sudo smbpasswd -a pi`. Create a user.
 ### Issues
  - The WLAN password entered in the RPi imager was stored as a hash in /etc/wpa_supplicant/wpa_supplicant.conf. That didn't work, so I had to connect to the WLAN using the GUI.
  - The keyboard layout wasn't set correctly from the imager.
+
+### Picframe setup
+* Install picframe `pipx install --system-site-packages picframe`. System packages are required since the wheel for numpy doesn't support the RPi.
+* `. .profile` after installation completes.
+* Increase graphics memory to 128 MB in raspi-config (advanced settings), 64 MB is not enough for picframe.
+* picframe -i .
+* Adjust picframe_data/config/configuration.yaml according to https://www.thedigitalpictureframe.com/how-to-add-crossfading-slide-transitions-to-your-digital-picture-frame-using-pi3d/
+* Set systemd to autostart the viewer. File ~/.config/systemd/user/picframe.service
+```
+[Unit]
+Description=PictureFrame on Pi3
+
+[Service]
+ExecStart=/home/pi/.local/bin/picframe ~/picframe_data/config/configuration.yaml
+#Restart=always
+
+[Install]
+WantedBy=default.target
+```
+* chmod 644 ~/.config/systemd/user/picframe.service
+* systemctl --user daemon-reload
+* systemctl --user enable picframe.service
