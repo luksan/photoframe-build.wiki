@@ -70,6 +70,7 @@ WantedBy=default.target
 
 ## Issues 
 * Picframe doesn't require pyheif, so it can't display heic images by default.
+  https://www.thedigitalpictureframe.com/the-heic-photo-format-now-works-with-the-pi3d-digital-picture-frame-image-viewer/
 
 #### Installing pyheif
 The Pi 3A+ starts to swap with make -j4, even -j2 fails when linking.
