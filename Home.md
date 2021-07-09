@@ -22,5 +22,8 @@ A digital photo frame for my mother.
 * Sandisk Ultra 32 GB UHS-I
 * Dell monitor
 
-# Software resources 
+# Resources 
 https://github.com/helgeerbe/picframe
+https://www.thedigitalpictureframe.com/how-to-add-crossfading-slide-transitions-to-your-digital-picture-frame-using-pi3d/
+https://www.thedigitalpictureframe.com/how-to-set-up-your-raspberry-pi-for-your-digital-picture-frame/
+
